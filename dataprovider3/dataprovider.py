@@ -36,6 +36,8 @@ class DataProvider(object):
 
     def set_sampling_weights(self, p=None):
         if p is None:
+            for d in self.datasets:
+                print(f'd.num_samples: {d.num_samples()}')
             p = [d.num_samples() for d in self.datasets]
         p = np.asarray(p, dtype='float32')
         p = p/np.sum(p)
