@@ -115,6 +115,11 @@ class Dataset(object):
     def _random_location(self, spec):
         """Return a random valid location."""
         valid = self._valid_range(spec)
+        # SANITY CHECK (REMOVE following 2 lines AFTER FINISHED SANITY CHECK ON SINGLE EXAMPLE!)
+        loc = valid.min() # return single sample
+        loc[1] += 120 # y offset to reach position with myelin annotations
+        return loc
+
         if self.locs is None:
             s = tuple(valid.size())
             x = np.random.randint(0, s[-1])
